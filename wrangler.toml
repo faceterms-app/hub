@@ -1,0 +1,15 @@
+name = "faceterms-hub"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*", "/c/*"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "faceterms"
+# Replace with the id from `npx wrangler d1 create faceterms` before deploying.
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
